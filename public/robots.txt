@@ -1,0 +1,5 @@
+# Care: search engines, AI assistants and answer engines are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://care.lcino.com/sitemap.xml
