@@ -1,7 +1,10 @@
 {
   // LcinoCare landing site — deployed as a Cloudflare Worker with static assets.
   // Workers Builds runs `npx wrangler deploy` on every push to main.
-  "name": "lcino-care-site",
+  // The name must be the Worker that Workers Builds is connected to. The domain
+  // used to sit on another one (lcino-care-site), so pushes never reached it.
+  "name": "lcinocare-site",
+  "routes": [{ "pattern": "care.lcino.com", "custom_domain": true }],
   "compatibility_date": "2026-10-25",
   "assets": {
     // only the public/ folder is served — keeps .git and configs out
