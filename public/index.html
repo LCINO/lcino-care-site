@@ -2,430 +2,138 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LcinoCare — Therapy for Your Mac</title>
-  <meta name="description" content="LcinoCare is a free, open-source, native macOS care app. Find hidden junk, visualize your storage, uninstall apps cleanly, and keep your Mac fast — private, honest, and safe by design." />
-  <meta property="og:title" content="LcinoCare — Therapy for Your Mac" />
-  <meta property="og:description" content="The free, private, native Mac cleaner. Trash-only safety, zero telemetry, no subscription. Ever." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LcinoCare: Therapy for Your Mac</title>
+  <meta name="description" content="Free, open-source Mac care app. Clear junk, see what fills your disk, tidy files, remove apps fully, and check your battery, SSD and heat." />
+  <meta property="og:title" content="LcinoCare: Therapy for Your Mac" />
+  <meta property="og:description" content="Free, open-source Mac care app. Clear junk, see what fills your disk, tidy files, remove apps fully, and check your battery, SSD and heat." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://care.lcino.com/" />
-  <meta property="og:image" content="https://care.lcino.com/assets/screens/smart-results.png" />
+  <meta property="og:image" content="https://care.lcino.com/assets/screens/og.jpg" />
+  <meta property="og:site_name" content="LcinoCare" />
   <link rel="canonical" href="https://care.lcino.com/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LcinoCare — Therapy for Your Mac" />
-  <meta name="twitter:image" content="https://care.lcino.com/assets/screens/smart-results.png" />
-  <meta property="og:site_name" content="LcinoCare" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LcinoCare", "operatingSystem": "macOS", "applicationCategory": "UtilitiesApplication", "description": "A free, open-source, native Mac cleaner: junk cleanup, storage map, complete app removal and a login item manager.", "url": "https://care.lcino.com/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Lcino", "url": "https://lcino.com"}}</script>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="twitter:title" content="LcinoCare: Therapy for Your Mac" />
+  <meta name="twitter:image" content="https://care.lcino.com/assets/screens/og.jpg" />
+  <meta name="theme-color" content="#21093F" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LcinoCare", "operatingSystem": "macOS", "applicationCategory": "UtilitiesApplication", "description": "A free, open-source, native Mac cleaner: junk cleanup, storage map, app removal, file organizing, and battery, SSD and heat checks.", "url": "https://care.lcino.com/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Lcino", "url": "https://lcino.com"}}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <script>
+    // light or dark before the first paint: the visitor's choice, else the system's
+    document.documentElement.dataset.theme = (() => { try { return localStorage.getItem('look'); } catch { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div class="bg-orbs" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="orb orb-c"></span>
-  </div>
-
-  <!-- ── Nav ─────────────────────────────────────────────── -->
+  <a class="skip" href="#content">Skip to content</a>
   <header class="nav" id="top">
-    <a class="nav-brand" href="#top">
-      <img src="assets/img/logo.svg" alt="" width="26" height="26" />
-      <span>Lcino<b>Care</b></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#showcase">Showcase</a>
-      <a href="#features">Features</a>
-      <a href="#safety">Safety</a>
-      <a href="#compare">Compare</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
+    <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="30" height="30" /><span>Lcino<b>Care</b></span></a>
+    <nav aria-label="Page">
+      <a href="#inside">Inside the app</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-primary btn-sm" data-dl href="#">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7 1.4 0 1.8.8 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.3c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1 0 2.2-.6 2.8-1.4z"/></svg>
-      Download for Mac
-    </a>
+    <div class="look" role="group" aria-label="Appearance"><button type="button" data-look="light" aria-label="Light" title="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700"/></svg></button><button type="button" data-look="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg></button></div>
+    <a class="btn small" data-dl href="https://github.com/LCINO/lcinocare/releases/latest/download/LcinoCare-arm64.dmg">Download</a>
   </header>
 
-  <!-- ── Hero ────────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="kicker reveal">A LCINO product</div>
-      <h1 class="reveal">Therapy for<br />your Mac.</h1>
-      <p class="hero-sub reveal">LcinoCare finds the hidden junk, guards what matters, and keeps your Mac
-        feeling new — <b>private, honest, and free forever</b>. A native macOS app,
-        built with love. Not another web wrapper.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary btn-lg" data-dl href="#">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7 1.4 0 1.8.8 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.3c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1 0 2.2-.6 2.8-1.4z"/></svg>
-          Download for Mac
-        </a>
-        <a class="btn btn-ghost btn-lg" href="#showcase">See it in action ↓</a>
+  <main id="content">
+    <section class="hero view">
+      <div class="hero-text">
+        <h1>Therapy for your&nbsp;Mac</h1>
+        <p>Find what fills your disk, clear it safely, and keep an eye on your battery, drive and temperature. Free and open source.</p>
+        <div class="cta"><a class="btn big" data-dl href="https://github.com/LCINO/lcinocare/releases/latest/download/LcinoCare-arm64.dmg">Download for Mac</a><a class="text-link" href="https://github.com/LCINO/lcinocare" rel="noopener">View the code</a></div>
+        <p class="meta">Version 1.25.0, 130 MB. Apple silicon, macOS 13 or later.</p>
       </div>
-      <div class="hero-meta reveal">Version 1.15.1 &nbsp;·&nbsp; macOS 13 or later &nbsp;·&nbsp; Apple Silicon (M-series) &nbsp;·&nbsp; 124 MB</div>
-      <div class="hero-badges reveal">
-        <span class="badge">Free forever</span>
-        <span class="badge">Open source · MIT</span>
-        <span class="badge">No account · no telemetry</span>
-      </div>
-    </div>
-
-    <div class="hero-stage reveal">
-      <div class="tilt-wrap" id="hero-tilt">
-        <div class="mac-window tilt-window">
-          <div class="mac-titlebar"><i></i><i></i><i></i><span>LcinoCare</span></div>
-          <img src="assets/screens/smart-results.png" alt="LcinoCare Smart Care screen with scan results and the floating Run button" />
+      <div class="demo">
+        <div class="disc" data-bytes="38500000000" aria-hidden="true"></div>
+        <div class="demo-bar">
+          <p><b id="demo-free">57.2 GB</b><span id="demo-text">free on this example disk</span></p>
+          <button type="button" id="demo-go">Clear 38.5 GB</button>
         </div>
       </div>
-      <div class="hero-float chip-1">🧹 30.9 GB of junk found</div>
-      <div class="hero-float chip-2">🛡️ 8 zones protected</div>
-      <div class="hero-float chip-3">💾 Trash-only deletion</div>
-    </div>
-  </section>
+    </section>
 
-  <div class="stat-strip reveal">
-    <div class="stat"><b>14</b><span>real tools included</span></div>
-    <div class="stat"><b>0</b><span>bytes of telemetry</span></div>
-    <div class="stat"><b>2</b><span>themes, dark &amp; light</span></div>
-    <div class="stat"><b>$0</b><span>today &amp; forever</span></div>
-  </div>
-
-  <!-- ── Showcase ────────────────────────────────────────── -->
-  <section class="section" id="showcase">
-    <div class="section-head reveal">
-      <div class="kicker">Interactive demo</div>
-      <h2>One app. Every kind of care.</h2>
-      <p>Click through the real interface — these are live screenshots of LcinoCare 1.4.0,
-        not mockups. Every module carries its own color, personality, and purpose.</p>
-    </div>
-
-    <div class="showcase reveal">
-      <div class="show-tabs" role="tablist" id="show-tabs">
-        <button class="show-tab active" data-tab="smart" role="tab">Smart Care</button>
-        <button class="show-tab" data-tab="cleanup" role="tab">Cleanup</button>
-        <button class="show-tab" data-tab="manager" role="tab">Deep Clean</button>
-        <button class="show-tab" data-tab="lens" role="tab">Space Lens</button>
-        <button class="show-tab" data-tab="tools" role="tab">My Tools</button>
-        <button class="show-tab" data-tab="activity" role="tab">My Activity</button>
-      </div>
-
-      <div class="show-stage" id="show-stage">
-        <div class="mac-window">
-          <div class="mac-titlebar"><i></i><i></i><i></i><span>LcinoCare</span></div>
-          <div class="show-screens">
-            <img data-screen="smart" src="assets/screens/smart-landing.png" alt="Smart Care landing with the Scan button" class="active" />
-            <img data-screen="cleanup" src="assets/screens/cleanup-landing.png" alt="Junk Cleanup module landing in green" loading="lazy" decoding="async" />
-            <img data-screen="manager" src="assets/screens/cleanup-manager.png" alt="Cleanup Manager three-pane interface" loading="lazy" decoding="async" />
-            <img data-screen="lens" src="assets/screens/spacelens.png" alt="Space Lens bubble map of the home folder" loading="lazy" decoding="async" />
-            <img data-screen="tools" src="assets/screens/my-tools.png" alt="My Tools grid with nine tools" loading="lazy" decoding="async" />
-            <img data-screen="activity" src="assets/screens/my-activity.png" alt="My Activity health and history page" loading="lazy" decoding="async" />
-          </div>
+    <section class="inside" id="inside">
+      <div class="head"><h2>Inside the app</h2><p>Real screens with sample data.</p></div>
+      <div class="stage">
+        <div class="tabs" role="tablist" aria-label="Screens of the app">
+          <button type="button" role="tab" id="t-cleanup" data-tab="cleanup" aria-controls="p-cleanup" aria-selected="true" ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cleanup</button>
+          <button type="button" role="tab" id="t-lens" data-tab="lens" aria-controls="p-lens" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Space Lens</button>
+          <button type="button" role="tab" id="t-files" data-tab="files" aria-controls="p-files" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M4 6h16M4 12h11M4 18h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>File Therapy</button>
+          <button type="button" role="tab" id="t-battery" data-tab="battery" aria-controls="p-battery" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><rect x="3" y="7.4" width="15.6" height="9.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M21 10.6v2.8M6.6 10.8v2.4M10 10.8v2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Battery Therapy</button>
+          <button type="button" role="tab" id="t-heat" data-tab="heat" aria-controls="p-heat" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M14.2 13.6V5.8a2.2 2.2 0 0 0-4.4 0v7.8a4.2 4.2 0 1 0 4.4 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="17" r="1.9" fill="currentColor"/><path d="M12 9.4V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Heat Check</button>
+          <button type="button" role="tab" id="t-timeline" data-tab="timeline" aria-controls="p-timeline" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M4 4.500v15h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.600 14.600l3.600-4 3 2.600 4.800-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Health Timeline</button>
+          <button type="button" role="tab" id="t-guard" data-tab="guard" aria-controls="p-guard" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:currentColor"><path d="M12 3.600l7 2.600v5.200c0 4.300-2.900 7.500-7 9-4.100-1.500-7-4.700-7-9V6.200z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 8v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9.500 9.800a3.600 3.600 0 1 0 5 0" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>Startup Guard</button>
         </div>
-
-        <div class="show-caption" id="show-caption">
-          <h3 id="cap-title"></h3>
-          <p id="cap-text"></p>
-          <ul class="cap-list" id="cap-list"></ul>
+        <div class="panels">
+          <div role="tabpanel" id="p-cleanup" aria-labelledby="t-cleanup" ><div class="frame"><img data-shot="cleanup" src="assets/screens/light-cleanup.webp" width="2440" height="1600" alt="Cleanup in LcinoCare"  decoding="async" /></div><p>Caches, logs and leftover installers, each with a line on what it is and what happens when it goes. Files that apps can make again are ticked for you. The rest is marked Review and left alone.</p></div>
+          <div role="tabpanel" id="p-lens" aria-labelledby="t-lens" hidden><div class="frame"><img data-shot="lens" src="assets/screens/light-lens.webp" width="2440" height="1600" alt="Space Lens in LcinoCare" loading="lazy" decoding="async" /></div><p>Every folder is a bubble, and the biggest bubble is where your space went. Look at your home folder, the whole disk or any folder you pick.</p></div>
+          <div role="tabpanel" id="p-files" aria-labelledby="t-files" hidden><div class="frame"><img data-shot="files" src="assets/screens/light-files.webp" width="2440" height="1600" alt="File Therapy in LcinoCare" loading="lazy" decoding="async" /></div><p>Sort loose files into folders, give “untitled” and IMG_2041 real names, drop extra copies, shrink images and save the sound of a video as MP3. You see every move first and can undo it later.</p></div>
+          <div role="tabpanel" id="p-battery" aria-labelledby="t-battery" hidden><div class="frame"><img data-shot="battery" src="assets/screens/light-battery.webp" width="2440" height="1600" alt="Battery Therapy in LcinoCare" loading="lazy" decoding="async" /></div><p>How worn your battery is, which apps use the most energy, and what keeps your Mac from sleeping.</p></div>
+          <div role="tabpanel" id="p-heat" aria-labelledby="t-heat" hidden><div class="frame"><img data-shot="heat" src="assets/screens/light-heat.webp" width="2440" height="1600" alt="Heat Check in LcinoCare" loading="lazy" decoding="async" /></div><p>Chip temperature and fan speed, a line for the last 24 hours, and the app that is heating things up.</p></div>
+          <div role="tabpanel" id="p-timeline" aria-labelledby="t-timeline" hidden><div class="frame"><img data-shot="timeline" src="assets/screens/light-timeline.webp" width="2440" height="1600" alt="Health Timeline in LcinoCare" loading="lazy" decoding="async" /></div><p>Free space, heat and SSD wear over weeks and months, with a note on when your disk will be full at this pace.</p></div>
+          <div role="tabpanel" id="p-guard" aria-labelledby="t-guard" hidden><div class="frame"><img data-shot="guard" src="assets/screens/light-guard.webp" width="2440" height="1600" alt="Startup Guard in LcinoCare" loading="lazy" decoding="async" /></div><p>Some apps quietly make themselves start with your Mac. You get a notification when one does, and most can be turned off right there.</p></div>
         </div>
       </div>
+    </section>
 
-      <div class="video-slot reveal">
-        <div class="video-frame">
-          <div class="v-scene" aria-hidden="true">
-            <div class="v-mesh"></div>
-            <div class="v-stars"></div>
-            <div class="v-content">
-              <div class="v-window">
-                <div class="v-titlebar"><i></i><i></i><i></i></div>
-                <div class="v-screen">
-                  <svg class="v-pulse" viewBox="0 0 220 60" preserveAspectRatio="none">
-                    <path d="M0 34 H34 l10-16 14 30 12-22 8 10 H106 l10-16 14 30 12-22 8 10 H220" fill="none" stroke="#ff7fdc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <div class="v-beam"></div>
-                  <div class="v-scan-line"></div>
-                </div>
-              </div>
-              <span class="v-orbit o-a"></span>
-              <span class="v-orbit o-b"></span>
-              <span class="v-orbit o-c"></span>
-              <span class="v-chip-float f-a">🧹 Junk found</span>
-              <span class="v-chip-float f-b">🛡️ Protected</span>
-            </div>
-          </div>
-          <button class="v-play" id="v-play" aria-label="Play product tour">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6.2l10 5.8-10 5.8z" fill="currentColor"/></svg>
-          </button>
-          <div class="v-label"><b>Product tour</b><span id="v-soon">· coming with v1.5</span></div>
-        </div>
+    <section class="tools" id="tools">
+      <div class="head"><h2>One app, 23 tools</h2><p>Here is what most people come for.</p></div>
+      <div class="groups">
+        <div class="group"><h3>Free up space</h3><ul class="card"><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M5.5 7h13M10 7V5.2A1.2 1.2 0 0 1 11.2 4h1.6A1.2 1.2 0 0 1 14 5.2V7m3.5 0l-.8 11.2a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8L6.5 7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>System Junk</b><p>Caches, logs and old update installers.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><rect x="8.5" y="8.5" width="11" height="11" rx="2.6" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M15.5 4.5h-8a3 3 0 0 0-3 3v8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span><div><b>Duplicates</b><p>Compared by content, so only identical files are listed.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M13.6 3.5H8a2.4 2.4 0 0 0-2.4 2.4v12.2A2.4 2.4 0 0 0 8 20.5h8a2.4 2.4 0 0 0 2.4-2.4V8.3z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.6 3.5v4.8h4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/></svg></span><div><b>Large Files</b><p>Everything over 10 MB, biggest first.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M4 6h6l2 2h8v11H4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Similar Images</b><p>Near-identical photos side by side.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><rect x="3.6" y="5.4" width="16.8" height="13.2" rx="2.4" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg></span><div><b>Creator Cleanup</b><p>Previews and caches from Premiere Pro, After Effects, Final Cut Pro, DaVinci Resolve and CapCut.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M8.6 7.4L4 12l4.6 4.6M15.4 7.4L20 12l-4.6 4.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Developer Cleanup</b><p>npm, Xcode and Gradle caches, AI models, and node_modules nobody has touched for 60 days.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11-1 4.5 4.5 0 001 9z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Cloud Cleanup</b><p>What iCloud Drive, Google Drive, OneDrive, Dropbox and Box keep on this Mac. No sign-in.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M12 7.4V12l3.2 2.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Time Machine Snapshots</b><p>Local snapshots that hold on to space.</p></div></li></ul></div>
+        <div class="group"><h3>Look after the hardware</h3><ul class="card"><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Checkup Report</b><p>Storage, battery, memory, security and backup on one page. Save it as a PDF.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><rect x="3" y="7.4" width="15.6" height="9.2" rx="2.6" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M21 10.6v2.8M6.6 10.8v2.4M10 10.8v2.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Battery Therapy</b><p>Wear, charge cycles and hungry apps.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M9.6 3.4v3M14.4 3.4v3M9.6 17.6v3M14.4 17.6v3M3.4 9.6h3M3.4 14.4h3M17.6 9.6h3M17.6 14.4h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>SSD Health</b><p>How worn the built-in drive is and what writes to it.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M14.2 13.6V5.8a2.2 2.2 0 0 0-4.4 0v7.8a4.2 4.2 0 1 0 4.4 0z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="17" r="1.9" fill="#fff"/><path d="M12 9.4V16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>Heat Check</b><p>Temperature, fan and the cause.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M12 12l3.4-3.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span><div><b>Speed &amp; Memory</b><p>Live numbers, with a Quit button.</p></div></li></ul></div>
+        <div class="group"><h3>Manage your apps</h3><ul class="card"><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Uninstaller</b><p>Removes an app together with its files.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M13.6 3.5H8a2.4 2.4 0 0 0-2.4 2.4v12.2A2.4 2.4 0 0 0 8 20.5h8a2.4 2.4 0 0 0 2.4-2.4V8.3z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.6 3.5v4.8h4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/></svg></span><div><b>File Leftovers</b><p>Finds folders of apps you deleted long ago.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M8.6 5L4.8 8.8l3.8 3.8M5.2 8.8h8.6a5.1 5.1 0 0 1 0 10.2H9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>App Updater</b><p>Shows which apps have a newer version.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M12 4v9M7 7a7 7 0 1010 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Login and Background Items</b><p>See and change what starts by itself.</p></div></li><li><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#fff"><path d="M6 11h12v9H6zM9 11V8a3 3 0 016 0v3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Privacy Items</b><p>Browser history, cookies and site data.</p></div></li></ul></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Features ────────────────────────────────────────── -->
-  <section class="section" id="features">
-    <div class="section-head reveal">
-      <div class="kicker">Features</div>
-      <h2>Everything your Mac needs.<br />Nothing it doesn't.</h2>
-      <p>Ten modules, nine tools, one honest app. No fake warnings, no upsell walls,
-        no "PRO" badges on things you already have.</p>
-    </div>
+    <section class="safety" id="safety">
+      <div class="head"><h2>What happens when you clean</h2><p>The same four steps every time.</p></div>
+      <ol>
+        <li><b>It looks</b><p>A scan only reads sizes. Nothing changes on your disk.</p></li>
+        <li><b>You choose</b><p>Only files that apps can make again are ticked. Anything that might matter waits for you.</p></li>
+        <li><b>Apps close first</b><p>If an app is using a folder, LcinoCare asks it to quit normally. It never forces one.</p></li>
+        <li><b>It goes to the Trash</b><p>Put anything back until you empty it. Emptying is your click, and it asks again.</p></li>
+      </ol>
+      <p class="aside">Keychains, Mail databases and system folders are locked. LcinoCare refuses to delete them, even if something asks it to.</p>
+    </section>
 
-    <div class="feature-grid">
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#e14ff2;--b:#8b0bd8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="#8b0bd8"/></svg></span>
-        <h3>Smart Care</h3>
-        <p>One scan powers every module. Review exactly what was found, tick what you trust,
-           and run your cleanup in seconds.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#5ee07a;--b:#1e9e46"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.5 7h13M10 7V5.2A1.2 1.2 0 0 1 11.2 4h1.6A1.2 1.2 0 0 1 14 5.2V7m3.5 0l-.8 11.2a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8L6.5 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Junk Cleanup</h3>
-        <p>System junk, mail attachments, and trash bins — each item explained in plain
-           English: what it is, and what happens if you remove it.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#ff5fb0;--b:#a80b6b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.4l7 2.6v5.2c0 4.6-2.9 7.7-7 9.4-4.1-1.7-7-4.8-7-9.4V6z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 11.6l2.2 2.2 4-4.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Protection</h3>
-        <p>No fake antivirus theatre. A hard safety blocklist guards your Keychains,
-           system files, and irreplaceable data — always on, last-second checked.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#ff9f5a;--b:#e0442a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13.4 3.4L5.8 13.6h4.6l-.8 7 7.6-10.2h-4.7z" fill="#fff"/></svg></span>
-        <h3>Performance</h3>
-        <p>Manage login items and background agents, and watch live, honest CPU and
-           memory numbers — with graceful quits, never force-kills.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#6f97ff;--b:#2440c8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.6l6.4 3.7v7.4L12 18.4l-6.4-3.7V7.3z" fill="#fff"/><path d="M9.7 9.7l4.6 4.6m0-4.6l-4.6 4.6" stroke="#2440c8" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>Applications</h3>
-        <p>A real uninstaller: real app icons, sizes, install dates — and leftover
-           detection that removes what apps leave behind.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#3fe0d0;--b:#0b7f8f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="14" r="5.4" stroke="#fff" stroke-width="1.9"/><circle cx="17.5" cy="7.5" r="3" stroke="#fff" stroke-width="1.9"/></svg></span>
-        <h3>Space Lens</h3>
-        <p>A living bubble map of your whole Mac — home folder, the full disk,
-           iCloud Drive, or any folder you choose. Hover, click, and discover
-           exactly where the gigabytes hide.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#4fd8ea;--b:#128fa8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="8.5" y="8.5" width="11" height="11" rx="2.6" stroke="#fff" stroke-width="1.9"/><path d="M15.5 4.5h-8a3 3 0 0 0-3 3v8" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-        <h3>Duplicates &amp; Large Files</h3>
-        <p>Size-grouping, head-tail hashing, then full SHA-256 — only true duplicates.
-           Plus every file over 10 MB, biggest first.</p>
-      </div>
-      <div class="feature-card reveal">
-        <span class="f-ico" style="--a:#a855f7;--b:#6d28d9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.4l8.4 4.3L12 12 3.6 7.7z" fill="#fff"/><path d="M4.4 11.4L12 15.3l7.6-3.9M4.4 15.2L12 19.1l7.6-3.9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>My Tools &amp; My Activity</h3>
-        <p>Fourteen focused tools — an honest app updater, privacy items, a similar-image
-           finder, Time Machine snapshot cleanup, real maintenance tasks, a Downloads
-           review — plus a health timeline of everything LcinoCare has ever done for you.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Safety ──────────────────────────────────────────── -->
-  <section class="section section-alt" id="safety">
-    <div class="section-head reveal">
-      <div class="kicker">Safety by design</div>
-      <h2>Powerful on the outside.<br />Careful underneath.</h2>
-      <p>Most cleaners ask for trust. LcinoCare earns it — with an architecture
-         that makes permanent damage structurally hard.</p>
-    </div>
-    <div class="safety-grid">
-      <div class="safety-card reveal">
-        <div class="s-num">01</div>
-        <h3>Trash-only deletion</h3>
-        <p>Cleaning moves everything to the Trash first. Nothing is permanently erased
-           until you explicitly say so — twice.</p>
-      </div>
-      <div class="safety-card reveal">
-        <div class="s-num">02</div>
-        <h3>Hard blocklist</h3>
-        <p>Keychains, Mail data, system databases, and 8 protected zones are locked at
-           the last possible second — inside the delete call itself.</p>
-      </div>
-      <div class="safety-card reveal">
-        <div class="s-num">03</div>
-        <h3>App-quit checks</h3>
-        <p>If an app is holding a folder, LcinoCare notices, asks it to quit gracefully
-           (⌘Q, never kill -9), and re-checks before touching anything.</p>
-      </div>
-      <div class="safety-card reveal">
-        <div class="s-num">04</div>
-        <h3>Zero telemetry</h3>
-        <p>No account, no analytics, no crash reporters, no servers. There is literally
-           nowhere for your data to go — and we like it that way.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Comparison ──────────────────────────────────────── -->
-  <section class="section" id="compare">
-    <div class="section-head reveal">
-      <div class="kicker">Comparison</div>
-      <h2>The honest alternative.</h2>
-      <p>How LcinoCare stacks up against the most popular Mac care apps.</p>
-    </div>
-    <div class="table-wrap reveal">
-      <table class="cmp-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th class="us">LcinoCare</th>
-            <th>CleanMyMac</th>
-            <th>MacKeeper</th>
-            <th>OnyX</th>
-          </tr>
-        </thead>
+    <section class="compare" id="compare">
+      <div class="head"><h2>Next to the others</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+        <thead><tr><td></td><th scope="col">LcinoCare</th><th scope="col">CleanMyMac</th><th scope="col">MacKeeper</th><th scope="col">OnyX</th></tr></thead>
         <tbody>
-          <tr><td>Price</td><td class="us">Free, forever</td><td>From ~$40 / year</td><td>From ~$10 / month</td><td>Free</td></tr>
-          <tr><td>Subscription required</td><td class="us">No</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-          <tr><td>Account sign-up</td><td class="us">No</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-          <tr><td>Telemetry &amp; tracking</td><td class="us">None at all</td><td>Analytics on</td><td>Historically controversial</td><td>None</td></tr>
-          <tr><td>Open source</td><td class="us">Yes · MIT</td><td>No</td><td>No</td><td>Yes</td></tr>
-          <tr><td>Trash-only safe deletion</td><td class="us">Always</td><td>Optional</td><td>Optional</td><td>— (advanced tool)</td></tr>
-          <tr><td>Every item explained in plain English</td><td class="us">Yes</td><td>Partly</td><td>Partly</td><td>No</td></tr>
-          <tr><td>One-scan Smart Care flow</td><td class="us">✓</td><td>✓</td><td>✓</td><td>— (manual)</td></tr>
-          <tr><td>Health score &amp; activity timeline</td><td class="us">✓</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Space lens storage map</td><td class="us">✓</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Time Machine snapshot cleanup</td><td class="us">✓</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Uninstaller with leftovers</td><td class="us">✓</td><td>✓</td><td>✓</td><td>—</td></tr>
-          <tr><td>Dark &amp; light themes</td><td class="us">✓</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Ads &amp; upsell pop-ups</td><td class="us">Never</td><td>Upgrade nudges</td><td>Frequent</td><td>Never</td></tr>
+          <tr><th scope="row">Price for one Mac</th><td>Free</td><td>$39.95 a year</td><td>$71.40 for the first year</td><td>Free</td></tr>
+          <tr><th scope="row">Open source</th><td>Yes, MIT</td><td>No</td><td>No</td><td>No</td></tr>
         </tbody>
-      </table>
-      <p class="table-note">Competitor details from their public websites and pricing pages, October 2026. Prices vary by region and promotions.</p>
-    </div>
-  </section>
+      </table></div>
+      <p class="fine">Prices as listed in reviews and stores in December 2026. They change with region and offers.</p>
+    </section>
 
-  <!-- ── Pricing ─────────────────────────────────────────── -->
-  <section class="section section-alt" id="pricing">
-    <div class="section-head reveal">
-      <div class="kicker">Pricing</div>
-      <h2>Free. Today, tomorrow,<br />forever.</h2>
-      <p>The average Mac cleaner subscription costs $40–120 a year. LcinoCare is
-         an open-source labor of love — so it costs exactly nothing.</p>
-    </div>
-    <div class="pricing-wrap reveal">
-      <div class="price-card main-price">
-        <div class="mp-ribbon">Forever Free</div>
-        <div class="mp-head">
-          <img src="assets/img/logo.svg" alt="" width="40" height="40" />
-          <div class="p-name">LcinoCare</div>
-          <div class="p-price">$0<span>/ forever</span></div>
-          <p class="mp-tag">Every module. Every tool. Every update.<br />No trial. No card. No catch.</p>
-        </div>
-        <ul class="p-list p-list-2">
-          <li>All 10 modules &amp; 9 tools</li>
-          <li>Smart Care one-scan workflow</li>
-          <li>Space Lens storage map</li>
-          <li>Uninstaller with leftovers</li>
-          <li>TM snapshot cleanup</li>
-          <li>Dark &amp; light themes</li>
-        </ul>
-        <a class="btn btn-primary btn-lg btn-block" data-dl href="#">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7 1.4 0 1.8.8 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.3c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1 0 2.2-.6 2.8-1.4z"/></svg>
-          Download for Mac
-        </a>
-        <p class="p-note">macOS 13+ · Apple Silicon · 124 MB · v1.15.1</p>
+    <section class="faq" id="faq">
+      <div class="head"><h2>Questions</h2></div>
+      <div class="card">
+        <details ><summary>Is it really free?</summary><p>Yes. LcinoCare is open source under the MIT license, and every tool is included. There is no paid version.</p></details>
+        <details open><summary>How do I install it?</summary><p>Open the .dmg and drag LcinoCare to Applications. The app is not notarized by Apple yet, so macOS stops it the first time. On macOS 15 or later, open System Settings, go to Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. On macOS 13 and 14, right-click the app and choose <b>Open</b>. You do this once.</p></details>
+        <details ><summary>Can I get a file back?</summary><p>Yes, until you empty the Trash. Cleaning moves things there and nothing more. Three actions do erase for good: emptying the Trash, deleting Time Machine snapshots and the Shredder. Each one asks you first.</p></details>
+        <details ><summary>Does it send anything from my Mac?</summary><p>No account, no analytics, no crash reports. LcinoCare goes online to look for its own updates, and when you open App Updater it asks the developers of your apps for their latest versions.</p></details>
+        <details ><summary>Why does it ask for Full Disk Access?</summary><p>macOS hides some folders, such as Mail and Safari data, from every app. Without this permission LcinoCare still works and tells you which folders it could not measure.</p></details>
+        <details ><summary>Which Macs does it run on?</summary><p>Macs with Apple silicon (M1 or later) and macOS 13 or later. Intel Macs are not supported.</p></details>
       </div>
-      <div class="price-side">
-        <div class="price-card mini">
-          <div class="p-name">CleanMyMac</div>
-          <div class="p-price muted">$40<span>/ year</span></div>
-          <p>Renews annually, forever.</p>
-        </div>
-        <div class="price-card mini">
-          <div class="p-name">MacKeeper</div>
-          <div class="p-price muted">$120<span>/ year</span></div>
-          <p>Billed monthly at ~$10.</p>
-        </div>
-        <div class="save-pill">You save <b>$40–120 / year</b> — with more privacy.</div>
-      </div>
-    </div>
-    <p class="pricing-foot reveal">Coming later: optional cloud-cleanup connectors (iCloud, Drive, Dropbox, OneDrive).
-      They'll always be optional — the Mac app stays free.</p>
-  </section>
+    </section>
 
-  <!-- ── FAQ ─────────────────────────────────────────────── -->
-  <section class="section" id="faq">
-    <div class="section-head reveal">
-      <div class="kicker">FAQ</div>
-      <h2>Questions, answered.</h2>
-    </div>
-    <div class="faq-list reveal">
-      <details open>
-        <summary>Is LcinoCare really free?</summary>
-        <p>Yes — completely. LcinoCare is open source under the MIT license. Every module,
-           every tool, every future update is included. There is no Pro tier hiding behind
-           this download button.</p>
-      </details>
-      <details>
-        <summary>How do I install it?</summary>
-        <p>Download the .dmg, open it, and drag LcinoCare into Applications. On first launch,
-           macOS will note the app isn't from the App Store — right-click it and choose
-           <b>Open</b> once. (Proper notarization is on the roadmap.) The Mac App Store
-           version will arrive later.</p>
-      </details>
-      <details>
-        <summary>Is it safe? What if it deletes something important?</summary>
-        <p>LcinoCare only ever moves items to the Trash — never permanent deletion — until
-           you explicitly empty it. A hard blocklist locks Keychains, Mail data, system
-           databases, and other sensitive zones inside the delete call itself. And every
-           single item is explained: what it is, and what happens if you remove it.</p>
-      </details>
-      <details>
-        <summary>Does LcinoCare collect any data?</summary>
-        <p>No. There is no account, no analytics, no crash reporting, and no server to send
-           anything to. Scan results and history never leave your Mac.</p>
-      </details>
-      <details>
-        <summary>Which Macs are supported?</summary>
-        <p>Any Mac with Apple Silicon (M1, M2, M3, M4) running macOS 13 Ventura or later.
-           The app is a native 124 MB download with no bundled adware.</p>
-      </details>
-      <details>
-        <summary>What's coming next?</summary>
-        <p>Cloud-cleanup connectors (iCloud, Google Drive, Dropbox, OneDrive), notarized
-           builds with auto-update, a menu-bar widget, and scheduled scans — in that order,
-           driven by what users actually ask for.</p>
-      </details>
-    </div>
-  </section>
+    <section class="end">
+      <img src="assets/img/logo.svg" alt="" width="64" height="64" />
+      <h2>See what is filling your Mac</h2>
+      <p>The first scan only looks. Nothing is removed until you choose it.</p>
+      <a class="btn big" data-dl href="https://github.com/LCINO/lcinocare/releases/latest/download/LcinoCare-arm64.dmg">Download for Mac</a>
+    </section>
+  </main>
 
-  <!-- ── Final CTA ───────────────────────────────────────── -->
-  <section class="final-cta reveal">
-    <div class="cta-panel">
-      <div class="cta-glow" aria-hidden="true"></div>
-      <img src="assets/img/logo.svg" alt="" width="54" height="54" />
-      <h2>Your Mac deserves therapy.</h2>
-      <p>Join the care movement. Free, private, and made with love by LCINO.</p>
-      <a class="btn btn-primary btn-lg" data-dl href="#">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7 1.4 0 1.8.8 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.3c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1 0 2.2-.6 2.8-1.4z"/></svg>
-        Download for Mac
-      </a>
-      <p class="cta-meta">macOS 13+ · Apple Silicon · 124 MB · v1.15.1</p>
-    </div>
-  </section>
-
-  <!-- ── Footer ──────────────────────────────────────────── -->
-  <footer class="footer">
-    <div class="foot-brand">
-      <img src="assets/img/logo.svg" alt="" width="22" height="22" />
-      <span>Lcino<b>Care</b></span>
-    </div>
-    <p class="foot-tag">Therapy for your Mac.</p>
-    <nav class="foot-links">
-      <a href="https://lcino.com" target="_blank" rel="noopener">LCINO</a>
-      <a href="https://github.com/LCINO/lcinocare" target="_blank" rel="noopener">GitHub</a>
-      <a data-dl href="#">Download .dmg</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <p class="foot-fine">© 2026 LCINO · Open source under the MIT license · Built with love, not subscriptions.<br />
-      Mac and macOS are trademarks of Apple Inc. LcinoCare is an independent product and is not affiliated with Apple,
-      CleanMyMac (MacPaw), MacKeeper, or OnyX.</p>
+  <footer>
+    <p>© 2026 LCINO. Open source under the MIT license.</p>
+    <nav aria-label="Links"><a href="https://lcino.com">LCINO</a><a href="https://github.com/LCINO/lcinocare">GitHub</a><a href="https://github.com/LCINO/lcinocare/releases">All versions</a></nav>
+    <p class="fine">Mac and macOS are trademarks of Apple Inc. LcinoCare is independent and not affiliated with Apple, MacPaw, MacKeeper or Titanium Software.</p>
   </footer>
-
+  <script src="assets/js/disc.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

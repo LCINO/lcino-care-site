@@ -1,6 +1,6 @@
 # LcinoCare
 
-> LcinoCare is a free, open-source, native Mac cleaner from Lcino: junk cleanup, a storage map, complete app removal and a login item manager. No subscription and no telemetry.
+> LcinoCare is a free, open-source, native Mac care app from Lcino: junk cleanup, a storage map, complete app removal, file organizing with undo, startup alerts, and battery, SSD and heat checks. No subscription and no telemetry.
 
 - [LcinoCare home](https://care.lcino.com/): features, screenshots and download.
 - [LcinoCare vs CleanMyMac, AppCleaner, Onyx, DaisyDisk and Pearcleaner](https://lcino.com/blog/lcinocare-vs-cleanmymac-appcleaner-onyx-daisydisk-pearcleaner)
