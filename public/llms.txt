@@ -1,7 +1,31 @@
 # LcinoCare
 
-> LcinoCare is a free, open-source, native Mac care app from Lcino: junk cleanup, a storage map, complete app removal, file organizing with undo, startup alerts, and battery, SSD and heat checks. No subscription and no telemetry.
+> LcinoCare is a free, open-source Mac cleaner and health check from LCINO. It clears junk files, maps the disk, removes apps with their files, tidies loose files with undo, and checks battery, SSD, heat and network. All 30 tools are free. There is no account, no ads and no telemetry.
 
-- [LcinoCare home](https://care.lcino.com/): features, screenshots and download.
-- [LcinoCare vs CleanMyMac, AppCleaner, Onyx, DaisyDisk and Pearcleaner](https://lcino.com/blog/lcinocare-vs-cleanmymac-appcleaner-onyx-daisydisk-pearcleaner)
-- [All Lcino products](https://lcino.com/products)
+## Facts
+
+- Price: free, MIT license, no paid version
+- Version: 1.36.0 (2026-12-27), 130 MB
+- Requirements: Apple silicon (M1 or later), macOS 13 or later. Intel Macs are not supported.
+- Languages: English and Bengali
+- Deleting: files go to the Trash. Only emptying the Trash, deleting Time Machine snapshots and the Shredder erase for good, and each asks first.
+- Limits: no malware scanner, and not notarized by Apple yet, so the first launch needs System Settings > Privacy & Security > Open Anyway (macOS 15 and later).
+- Download: https://github.com/LCINO/lcinocare/releases/latest/download/LcinoCare-arm64.dmg
+- Source code: https://github.com/LCINO/lcinocare
+
+## Pages
+
+- [LcinoCare home](https://care.lcino.com/): every feature with screenshots, a comparison table and questions
+- [7 Best Mac Cleaner Apps in 2027 (Free and Paid, Compared)](https://care.lcino.com/guides/best-mac-cleaner-software/): Prices, limits and the right pick for each kind of Mac owner, in one table.
+- [Best CleanMyMac Alternatives for Mac in 2027](https://care.lcino.com/guides/best-cleanmymac-alternatives/): For people who want the cleaning without the yearly bill.
+- [Best MacKeeper Alternatives for Mac in 2027](https://care.lcino.com/guides/best-mackeeper-alternatives/): Split the antivirus from the cleaner and pay only for what you use.
+- [Best CCleaner for Mac Alternatives in 2027](https://care.lcino.com/guides/best-ccleaner-for-mac-alternatives/): Cleaners that list current macOS versions and open every tool.
+- [Best DaisyDisk Alternatives for Mac in 2027](https://care.lcino.com/guides/best-daisydisk-alternatives/): Free disk maps, and apps that also clean what the map shows.
+- [Best OnyX Alternatives for Mac in 2027](https://care.lcino.com/guides/best-onyx-alternatives/): Same upkeep jobs, with plainer words and fewer risky switches.
+- [All guides](https://care.lcino.com/guides/)
+
+## Notes
+
+- The guides are written by the maker of LcinoCare. Competitor prices and limits were read on the makers' own sites on 27 December 2026.
+- [LcinoCare vs CleanMyMac, AppCleaner, OnyX, DaisyDisk and Pearcleaner](https://lcino.com/blog/lcinocare-vs-cleanmymac-appcleaner-onyx-daisydisk-pearcleaner)
+- [All LCINO products](https://lcino.com/products)

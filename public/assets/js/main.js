@@ -1,6 +1,6 @@
 'use strict';
 
-/* LcinoCare site: appearance, the disc demo and the screen tabs. No dependencies. */
+/* LcinoCare site: appearance, the disc demo, the tool filter and the moving pictures. No dependencies. */
 
 const root = document.documentElement;
 
@@ -9,7 +9,7 @@ const looks = [...document.querySelectorAll('[data-look]')];
 function showLook(mode) {
   root.dataset.theme = mode;
   looks.forEach((b) => b.setAttribute('aria-pressed', b.dataset.look === mode));
-  document.querySelectorAll('[data-shot]').forEach((img) => { img.src = `assets/screens/${mode}-${img.dataset.shot}.webp`; });
+  document.querySelectorAll('[data-shot]').forEach((img) => { img.src = `/assets/screens/${mode}-${img.dataset.shot}.webp`; });
 }
 looks.forEach((b) => { b.onclick = () => { showLook(b.dataset.look); try { localStorage.setItem('look', b.dataset.look); } catch { /* private window */ } }; });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -37,47 +37,42 @@ function count(from, to) {
     if (k < 1) requestAnimationFrame(step);
   })(start);
 }
-disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE });
-go.onclick = async () => {
-  go.disabled = true;
-  if (!cleared) {
-    await disc.fly();
-    disc.set(0);
-    disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE + JUNK });
-    count(FREE, FREE + JUNK);
-    label.textContent = 'free once the Trash is emptied';
-    go.textContent = 'Start over';
-  } else {
-    disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE });
-    disc.set(JUNK);
-    count(FREE + JUNK, FREE);
-    label.textContent = 'free on this example disk';
-    go.textContent = 'Clear 38.5 GB';
-  }
-  cleared = !cleared;
-  go.disabled = false;
-};
-
-// ── screens ─────────────────────────────────────────────────────────────
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function openTab(tab) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-  });
-  const list = tab.parentElement;
-  if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tab.offsetLeft - 16, behavior: calm.matches ? 'auto' : 'smooth' });
-}
-tabs.forEach((t, i) => {
-  t.onclick = () => openTab(t);
-  t.onkeydown = (e) => {
-    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    openTab(next);
-    next.focus();
+if (go && disc) {
+  disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE });
+  go.onclick = async () => {
+    go.disabled = true;
+    if (!cleared) {
+      await disc.fly();
+      disc.set(0);
+      disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE + JUNK });
+      count(FREE, FREE + JUNK);
+      label.textContent = 'free once the Trash is emptied';
+      go.textContent = 'Start over';
+    } else {
+      disc.setDisk({ totalBytes: TOTAL, freeBytes: FREE });
+      disc.set(JUNK);
+      count(FREE + JUNK, FREE);
+      label.textContent = 'free on this example disk';
+      go.textContent = 'Clear 38.5 GB';
+    }
+    cleared = !cleared;
+    go.disabled = false;
   };
-});
+}
+
+// ── tools: show one group ───────────────────────────────────────────────
+const filter = document.querySelector('.filter');
+if (filter) {
+  filter.hidden = false;
+  const buttons = [...filter.children];
+  buttons.forEach((b) => {
+    b.onclick = () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('[data-in]').forEach((li) => { li.hidden = b.dataset.group !== 'all' && li.dataset.in !== b.dataset.group; });
+    };
+  });
+}
+
+// ── pictures move only while they are on screen ─────────────────────────
+const seen = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+document.querySelectorAll('.art').forEach((a) => seen.observe(a));
