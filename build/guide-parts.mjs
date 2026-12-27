@@ -1,4 +1,4 @@
-import { page, faqHtml, faqSchema, ORG, GUIDES, guideUrl, SITE, DMG, UPDATED, UPDATED_TEXT, VERSION, shot, plain, esc } from './shared.mjs';
+import { page, logo, faqHtml, faqSchema, ORG, GUIDES, guideUrl, SITE, DMG, UPDATED, UPDATED_TEXT, VERSION, shot, plain, esc } from './shared.mjs';
 import { APPS, SOURCES } from './facts.mjs';
 
 const id = (t) => plain(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -47,7 +47,7 @@ export function guide({ slug, marks, description, dek, body, faq, items, sources
     </div>
     </article>
     <section class="end">
-      <img src="/assets/img/logo.svg" alt="" width="64" height="64" />
+      ${logo(64)}
       <h2>Try LcinoCare on your Mac</h2>
       <p>The first scan only looks. Nothing is removed until you choose it.</p>
       <a class="btn big" data-dl href="${DMG}">Download for Mac</a>

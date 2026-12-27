@@ -1,4 +1,4 @@
-import { page, tile, icon, shot, faqHtml, faqSchema, ORG, GUIDES, guideUrl, SITE, DMG, CODE, VERSION, SIZE, UPDATED, plain } from './shared.mjs';
+import { page, logo, tile, icon, shot, faqHtml, faqSchema, ORG, GUIDES, guideUrl, SITE, DMG, CODE, VERSION, SIZE, UPDATED, plain } from './shared.mjs';
 import { ROWS, table } from './facts.mjs';
 
 const GROUPS = { space: 'Free up space', apps: 'Apps and startup', health: 'Health and speed', extra: 'Privacy and extras' };
@@ -174,7 +174,7 @@ ${TOOLS.map(([g, i, name, d]) => `        <li class="card" data-in="${g}">${tile
     </section>
 
     <section class="end">
-      <img src="/assets/img/logo.svg" alt="" width="64" height="64" />
+      ${logo(64)}
       <h2>See what is filling your Mac</h2>
       <p>The first scan only looks. Nothing is removed until you choose it.</p>
       <a class="btn big" data-dl href="${DMG}">Download for Mac</a>

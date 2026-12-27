@@ -29,6 +29,26 @@ export const GUIDES = [
 ];
 export const guideUrl = (slug) => `/guides/${slug}/`;
 
+// The brand mark with the motion of the lcino.com logo: the lid rises once, then the
+// pulse keeps beating. The same drawing as public/assets/img/logo.svg, which stays still.
+let marks = 0;
+export function logo(size) {
+  const id = `mark-${++marks}`;
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="3" y1="1.5" x2="21" y2="22.5" gradientUnits="userSpaceOnUse"><stop stop-color="#ff5fd2"/><stop offset=".55" stop-color="#c41fbf"/><stop offset="1" stop-color="#5a0a8c"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="5.2" fill="url(#${id})"/><path d="M2.6 7.2C6.4 3.8 17.6 3.8 21.4 7.2 17.6 5.2 6.4 5.2 2.6 7.2z" fill="#fff" opacity=".2"/><g class="logo-lid"><rect x="5.3" y="6.2" width="13.4" height="9.4" rx=".95" fill="#fff"/><rect x="6.1" y="7" width="11.8" height="7.8" rx=".45" fill="#1d0533"/><path class="logo-pulse" d="M7.1 11h2.5l.8-1.6 1.3 3.5 1-2.5.7.7h2.7" stroke="#ff7ae0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M3.6 16.4h16.8a.4.4 0 0 1 .4.4v.2c0 .7-.6 1.2-1.3 1.2H4.5c-.7 0-1.3-.5-1.3-1.2v-.2a.4.4 0 0 1 .4-.4z" fill="#f3e9fb"/></svg>`;
+}
+const brand = (size) => `<a class="brand" href="/" aria-label="LcinoCare home">${logo(size)}<span class="name" aria-hidden="true">${[...'LcinoCare'].map((c, i) => `<i${i > 4 ? ' class="c"' : ''} style="--i:${i}">${c}</i>`).join('')}</span></a>`;
+
+const LINE = {
+  help: '<circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.500 2.300c-.8.4-1.100.9-1.100 1.700M12 16.600h.01"/>',
+  book: '<path d="M6.500 4H18v16H6.500A1.500 1.500 0 0 1 5 18.500v-13A1.500 1.500 0 0 1 6.500 4zM5 17.500A1.500 1.500 0 0 1 6.500 16H18"/>',
+  star: '<path d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/>',
+  down: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
+  bug: '<path d="M4 5h16v11H9l-5 4zM12 8.500v3M12 13.600h.01"/>',
+  up: '<path d="M5 12l7-7 7 7M12 19V5"/>'
+};
+const line = (k, size = 16) => LINE[k] ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE[k]}</svg>` : icon(k, size, 'currentColor');
+const column = (title, links) => `<nav aria-label="${title}"><b>${title}</b>${links.map(([k, text, url]) => `<a href="${url}"><i>${line(k)}</i>${text}</a>`).join('')}</nav>`;
+
 const LOOK = `<div class="look" role="group" aria-label="Appearance"><button type="button" data-look="light" aria-label="Light" title="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700"/></svg></button><button type="button" data-look="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg></button></div>`;
 
 export function page({ path, title, description, image = '/assets/screens/og.jpg', type = 'website', schema, body, scripts = '' }) {
@@ -64,7 +84,7 @@ export function page({ path, title, description, image = '/assets/screens/og.jpg
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="nav" id="top">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="30" height="30" /><span>Lcino<b>Care</b></span></a>
+    ${brand(30)}
     <nav aria-label="Main"><a href="/#features">Features</a><a href="/#tools">All tools</a><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/#faq">Questions</a></nav>
     ${LOOK}
     <a class="btn small" data-dl href="${DMG}">Download</a>
@@ -75,18 +95,22 @@ ${body}
   </main>
 
   <footer>
+    <p class="wordmark" aria-hidden="true">LcinoCare</p>
     <div class="foot">
       <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="34" height="34" /><span>Lcino<b>Care</b></span></a>
-        <p>A free, open-source Mac cleaner and health check. Made by LCINO.</p>
+        ${brand(34)}
+        <p>Therapy for your Mac. A free, open-source cleaner and health check.</p>
         <a class="btn small" data-dl href="${DMG}">Download for Mac</a>
       </div>
-      <nav aria-label="LcinoCare"><b>LcinoCare</b><a href="/#features">Features</a><a href="/#tools">All 30 tools</a><a href="/#safety">Safety</a><a href="/#compare">Compare</a><a href="/#faq">Questions</a></nav>
-      <nav aria-label="Guides"><b>Guides</b>${GUIDES.map((g) => `<a href="${guideUrl(g.slug)}">${g.short}</a>`).join('')}</nav>
-      <nav aria-label="Project"><b>Project</b><a href="${CODE}">Source code</a><a href="${CODE}/releases">All versions</a><a href="${CODE}/issues">Report a problem</a><a href="https://lcino.com">LCINO</a></nav>
+      ${column('Product', [['star', 'Features', '/#features'], ['applications', 'All 30 tools', '/#tools'], ['shield', 'Safety', '/#safety'], ['activity', 'Compare', '/#compare'], ['help', 'Questions', '/#faq'], ['down', 'All versions', CODE + '/releases']])}
+      ${column('Guides', GUIDES.map((g) => ['book', g.short, guideUrl(g.slug)]))}
+      ${column('Company', [['globe', 'LCINO', 'https://lcino.com'], ['code', 'Source code', CODE], ['bug', 'Report a problem', CODE + '/issues'], ['mail', 'Contact', 'https://lcino.com/contact'], ['protected', 'Privacy', 'https://lcino.com/privacy'], ['files', 'Terms', 'https://lcino.com/terms']])}
     </div>
-    <p class="wordmark" aria-hidden="true">LcinoCare</p>
-    <p class="fine">© 2026 LCINO. Open source under the MIT license. Mac and macOS are trademarks of Apple Inc. Other product names belong to their owners. LcinoCare is independent and not affiliated with Apple or any other company named on this site.</p>
+    <div class="foot-end">
+      <p>${logo(18)}<span>© 2026 <strong>LcinoCare</strong>. Developed by <a href="https://lcino.com">LCINO</a>. Open source under the MIT license.</span></p>
+      <div><span class="tag"><u></u><span>LcinoCare</span><em>therapy for your Mac.</em></span><a class="to-top" href="#" aria-label="Back to top">${line('up')}</a></div>
+    </div>
+    <p class="fine">Mac and macOS are trademarks of Apple Inc. Other product names belong to their owners. LcinoCare is independent and not affiliated with Apple or any other company named on this site.</p>
   </footer>
   ${scripts}<script src="/assets/js/main.js"></script>
 </body>
