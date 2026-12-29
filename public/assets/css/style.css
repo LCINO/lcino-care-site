@@ -111,7 +111,7 @@ h3 { font-size: 20px; font-weight: 680; }
 
 /* ── small jobs, each with a moving picture ── */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-.bento article { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 24px; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; }
+.bento article { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 24px; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; } .w12 { grid-column: 1 / -1; }
 .bento h3 { padding: 22px 24px 0; } .bento article > p { padding: 7px 24px 0; font-size: 16px; color: var(--text-2); }
 .art { position: relative; display: grid; place-items: center; height: 224px; overflow: hidden; color: #fff; background: var(--night); font-size: 14px; }
 .art, .art * { animation-play-state: paused !important; } .live, .live * { animation-play-state: running !important; }

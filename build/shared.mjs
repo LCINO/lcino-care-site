@@ -1,10 +1,10 @@
 import { G } from './icons.mjs';
 
 // The one place for the version line, dates and links. Change it here, then run: node build/build.mjs
-export const VERSION = '1.36.0';
+export const VERSION = '1.37.0';
 export const SIZE = '130 MB';
-export const UPDATED = '2026-12-27';
-export const UPDATED_TEXT = '27 December 2026';
+export const UPDATED = '2026-12-29';
+export const UPDATED_TEXT = '29 December 2026';
 export const SITE = 'https://care.lcino.com';
 export const DMG = 'https://github.com/LCINO/lcinocare/releases/latest/download/LcinoCare-arm64.dmg';
 export const CODE = 'https://github.com/LCINO/lcinocare';

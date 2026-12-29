@@ -5,7 +5,7 @@
 ## Facts
 
 - Price: free, MIT license, no paid version
-- Version: 1.36.0 (2026-12-27), 130 MB
+- Version: 1.37.0 (2026-12-29), 130 MB
 - Requirements: Apple silicon (M1 or later), macOS 13 or later. Intel Macs are not supported.
 - Languages: English and Bengali
 - Deleting: files go to the Trash. Only emptying the Trash, deleting Time Machine snapshots and the Shredder erase for good, and each asks first.
@@ -26,6 +26,6 @@
 
 ## Notes
 
-- The guides are written by the maker of LcinoCare. Competitor prices and limits were read on the makers' own sites on 27 December 2026.
+- The guides are written by the maker of LcinoCare. Competitor prices and limits were read on the makers' own sites on 29 December 2026.
 - [LcinoCare vs CleanMyMac, AppCleaner, OnyX, DaisyDisk and Pearcleaner](https://lcino.com/blog/lcinocare-vs-cleanmymac-appcleaner-onyx-daisydisk-pearcleaner)
 - [All LCINO products](https://lcino.com/products)

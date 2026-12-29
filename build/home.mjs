@@ -62,7 +62,9 @@ const SHOW = [
   ['w5', 'Menu bar panel', 'Battery, temperature, Wi-Fi safety and connected devices, one click away. The same panel can run a quick clean.',
     `<div class="art bar"><div class="strip"><span>${icon('battery', 17)}</span><span>${icon('network', 17)}</span><span class="on">${icon('smart', 17)}</span></div><dl><div><dt>Battery</dt><dd>86%</dd></div><div><dt>Chip</dt><dd>47 °C</dd></div><div><dt>Free space</dt><dd>95.7 GB</dd></div><div><dt>Wi-Fi</dt><dd>Secured</dd></div></dl></div>`],
   ['w7', 'SSD Health', 'Every drive wears a little with each write. LcinoCare reads the wear from the drive itself, and shows which apps write the most.',
-    `<div class="art ssd">${tile('drive', 'big')}<div><b>98%</b><span>of its planned life left</span><i><u></u></i></div></div>`]
+    `<div class="art ssd">${tile('drive', 'big')}<div><b>98%</b><span>of its planned life left</span><i><u></u></i></div></div>`],
+  ['w12', 'Morning Report', 'Pick a time, and LcinoCare checks your Mac once a day. When junk or installer files have piled up, or something needs a look, you get one notification that opens a short report. Nothing is cleaned until you say so.',
+    `<div class="art hang"><div class="note">${tile('activity')}<p><b>Good morning, your Mac report is ready</b><span>3.2 GB of junk · 4 installer files. Click to see it.</span></p></div></div>`]
 ];
 
 const FAQ = [
